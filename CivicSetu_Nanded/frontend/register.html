@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign up · CivicSetu Nanded</title><script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script><script src="/js/supabase-config.js"></script><script src="/js/api-sync.js"></script>
+<style>body{font-family:Inter,system-ui,sans-serif}.orange{background:#2F6BFF}.field{width:100%;border:1.5px solid #d5d5d5;border-radius:18px;padding:17px 20px;font-size:16px;outline:none}.field:focus{border-color:#2F6BFF;box-shadow:0 0 0 3px rgba(47,107,255,.15)}.step{height:40px;width:40px;border:2px solid #2F6BFF;border-radius:50%;display:grid;place-items:center;background:white}.step.active,.step.done{background:#2F6BFF;color:white}.muted{color:#aaa}</style>
+<body class="bg-white min-h-screen">
+<header class="orange text-white px-6 py-7"><a href="/" class="text-xl font-semibold">← &nbsp; Back</a></header>
+<main class="max-w-2xl mx-auto px-5 pt-8 pb-28">
+<div class="flex items-center justify-between text-center mb-10">
+ <div class="flex-1"><div id="s1" class="step active mx-auto">1</div><p id="l1" class="mt-3 font-medium">Basic Info</p></div><div class="h-1 bg-gray-200 flex-1 -mx-1"></div>
+ <div class="flex-1"><div id="s2" class="step mx-auto">2</div><p id="l2" class="mt-3 muted">Address</p></div><div class="h-1 bg-gray-200 flex-1 -mx-1"></div>
+ <div class="flex-1"><div id="s3" class="step mx-auto">3</div><p id="l3" class="mt-3 muted">Password</p></div>
+</div>
+<h1 class="text-4xl font-extrabold mb-3">Sign UP</h1><p class="text-xl text-gray-400 mb-10">Enter your details to proceed further</p>
+<form id="f1" class="space-y-6"><label class="block font-semibold">Name <b class="text-red-500">*</b><input id="name" required minlength="2" maxlength="60" autocomplete="name" class="field mt-2" placeholder="Enter Name"></label>
+<label class="block font-semibold">Email <b class="text-red-500">*</b><input id="email" type="email" required autocomplete="email" class="field mt-2" placeholder="Enter Email"></label>
+<label class="block font-semibold">Mobile Number <b class="text-red-500">*</b><input id="phone" required inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" autocomplete="tel" class="field mt-2" placeholder="Enter Mobile Number"></label>
+<label class="block font-semibold">Gender <b class="text-red-500">*</b><select id="gender" required class="field mt-2"><option value="">Select Gender</option><option>Female</option><option>Male</option><option>Other</option><option>Prefer not to say</option></select></label>
+</form>
+<form id="f2" class="space-y-5 hidden"><label class="block font-semibold">Address <b class="text-red-500">*</b><textarea id="address" required maxlength="240" class="field mt-2" placeholder="Enter Address"></textarea></label>
+<label class="block font-semibold">Country <b class="text-red-500">*</b><select class="field mt-2"><option>India</option></select></label>
+<label class="block font-semibold">State <b class="text-red-500">*</b><select class="field mt-2"><option>Maharashtra</option></select></label>
+<label class="block font-semibold">District <b class="text-red-500">*</b><select class="field mt-2"><option>Nanded</option></select></label>
+<label class="block font-semibold">Ward / Locality <b class="text-red-500">*</b><select id="ward" required class="field mt-2"><option value="">Select Ward / Locality</option></select></label>
+<label class="block font-semibold">Pincode<input id="pincode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" class="field mt-2" placeholder="Enter Pincode"></label>
+</form>
+<form id="f3" class="space-y-5 hidden"><p class="text-gray-500">Password step: CivicSetu verifies your email with a one-time code rather than storing a reusable password. Your email is verified by Supabase.</p>
+<label class="block font-semibold">Six-digit email code<input id="otp" required inputmode="numeric" maxlength="6" class="field mt-2 text-center tracking-[.5em]" placeholder="••••••"></label>
+<p id="msg" role="alert" class="text-red-600 text-sm min-h-5"></p><button type="button" id="resend" class="text-orange-600 font-semibold">Send / resend code</button>
+</form>
+</main><footer class="fixed bottom-0 left-0 right-0 bg-white p-4 border-t"><div class="max-w-2xl mx-auto flex gap-3"><button id="back" class="hidden border rounded-xl px-6 py-4">Back</button><button id="next" class="orange text-white rounded-xl py-4 flex-1 text-xl">Next</button></div></footer>
+<script>
+const $=id=>document.getElementById(id), wards=["Ward 1 — Taroda (Khurd) — Sumedh Nagar, Pawan Nagar, Bhawsar Chowk", "Ward 2 — Taroda (Budruk) — Mahsul Nagar, Kalyan Nagar, Junegaon", "Ward 3 — Sangvi — Pandurang Nagar, Airport Area, Sangvi (Bu.)", "Ward 4 — Hanumangad — Vaishakhi Nagar, Anand Nagar, Shobha Nagar", "Ward 5 — Bhagyanagar — Harsha Nagar, Bhagyanagar, Kailas Nagar, Pir Burhan Nagar", "Ward 6 — Ganesh Nagar — Kailas Nagar, Labour Colony, Ramchandra Nagar, Patnurkar Nagar", "Ward 7 — Shrawasti Nagar / Jaibhim Nagar — Jaibhim Nagar, Mahavir Society, Housing Society", "Ward 8 — Shivaji Nagar — Shivaji Nagar, Naya Abadi, Gokul Nagar", "Ward 9 — New Mondha — Pandurang Nagar, Shobha Nagar, Vishnu Nagar, Vasant Nagar", "Ward 10 — Datt Nagar — Hingoli Gate, Datt Nagar, Padmaja City, Fattejangpur", "Ward 11 — Hyderbagh — Umar Colony, Turab Nagar, Devi Nagar, Rahemat Nagar (Degloor Naka)", "Ward 12 — Umar Colony — Bilal Nagar, Hilal Nagar, Umar Colony", "Ward 13 — Choufala / Madina Nagar — Choufala, Madina Nagar, Lalwadi, Bilal Nagar", "Ward 14 — Holi — Ganimpara, Karbala Road, Mohalla Saydan, Kumbhar Tekdi", "Ward 15 — Itwara — Sanghsen Nagar, Manyar Galli, Bara Imam, Raja Nagar", "Ward 16 — Gadipura — Shastri Market, MGM Road, Nagina Ghat, Mahavir Chowk", "Ward 17 — Gurudwara — Borban Factory Area, Vazirabad, Chikhalwadi, Gurudwara Gate No. 2", "Ward 18 — Khadakpura / Degaonchal — Gangachal, NTC Mill Area, Khadakpura, Degaonchal", "Ward 19 — Vasarani / Kautha — Vasarani, CIDCO, Old Kautha, Nandigram", "Ward 20 — CIDCO / Waghala — CIDCO B-Sector, New Nanded, Waghala, Kalyan Nagar"];
+wards.forEach(w=>{const o=document.createElement('option');o.value=w;o.textContent=w;$('ward').append(o)});
+let step=1,email='',name='',profile={};
+function show(n){step=n;['f1','f2','f3'].forEach((id,i)=>$(id).classList.toggle('hidden',i!==n-1));for(let i=1;i<=3;i++){$('s'+i).className='step mx-auto '+(i===n?'active':i<n?'done':'');$('l'+i).className='mt-3 '+(i===n?'font-medium':'muted')}$('back').classList.toggle('hidden',n===1);$('next').textContent=n===3?'Verify & Create Account':'Next'}
+$('back').onclick=()=>show(step-1);
+$('next').onclick=async()=>{try{if(step===1){if(!$('f1').reportValidity())return;name=$('name').value.trim();email=$('email').value.trim().toLowerCase();profile.gender=$('gender').value;profile.phone=$('phone').value.trim();show(2)}
+else if(step===2){if(!$('f2').reportValidity())return;profile.address=$('address').value.trim();profile.ward=$('ward').value;profile.pincode=$('pincode').value.trim();if(profile.pincode&&!/^\d{6}$/.test(profile.pincode))throw Error('Pincode must contain six digits.');show(3);await sendCode()}
+else{const token=$('otp').value.trim();if(!/^\d{6}$/.test(token))throw Error('Enter the six-digit code from your email.');$('next').disabled=true;$('next').textContent='Verifying…';await window.CivicSetuAPI.verifyCitizenOTP({email,token,name,phone:profile.phone,...profile});location.href='/'}
+}catch(e){$('msg').textContent=e.message||'Please try again.'}finally{$('next').disabled=false;if(step===3)$('next').textContent='Verify & Create Account'}};
+async function sendCode(){ $('msg').textContent='';await window.CivicSetuAPI.sendCitizenOTP({email,name,phone:profile.phone,...profile});$('msg').textContent='Verification code sent to '+email;$('msg').className='text-green-700 text-sm min-h-5'}
+$('resend').onclick=()=>sendCode().catch(e=>$('msg').textContent=e.message);
+</script></body></html>
