@@ -604,7 +604,7 @@ function renderReal(list,cnt,heat){
  $('map-real').classList.toggle('hidden',S.mapMode!=='real');$('map-svg').classList.toggle('hidden',S.mapMode==='real');
  if(S.mapMode!=='real')return;
  if(!LM){LM=L.map('map-real').setView([19.155,77.315],13);
-  const tl=L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'© OpenStreetMap contributors © CARTO'}).addTo(LM);
+ const tl = L.tileLayer('https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png?key=cb1_5uey_1_ae00d20a5ba6b105471a0654', { maxNativeZoom: 18, maxZoom: 20, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, &copy; <a href="https://carto.com/attribution/">CARTO</a>' }).addTo(LM);
   tl.on('tileload',()=>{tileOk=true});tl.on('tileerror',()=>{tileErr++;if(tileErr===6&&!tileOk){LM.removeLayer(tl);L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,attribution:'Tiles © Esri'}).addTo(LM)}});LG=L.layerGroup().addTo(LM);
   setTimeout(()=>{if(!tileOk&&tileErr>0&&S.mapMode==='real'){$('map-note').textContent='Map tiles are blocked or offline here, so the schematic is shown. Open the saved HTML file on your device for the real map.';S.mapMode='sch';renderMap()}},5000)}
  LG.clearLayers();
